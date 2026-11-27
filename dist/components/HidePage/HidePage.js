@@ -7,11 +7,15 @@ import HideThisPage from '@scottish-government/design-system/dist/scripts/compon
  */
 export const HidePage = function HidePage({ link = 'http://bbc.co.uk/weather', }) {
     const ref = useRef(null);
+    const initialised = useRef(false);
     useEffect(() => {
-        if (!ref.current || typeof window === 'undefined') {
+        if (!ref.current || !window) {
             return;
         }
-        new HideThisPage(ref.current).init();
+        if (!initialised.current) {
+            initialised.current = true;
+            new HideThisPage(ref.current).init();
+        }
         document.body.classList.add('ds_has-hide-page');
     }, [ref]);
     return (React.createElement("div", { className: "ds_hide-page", ref: ref },

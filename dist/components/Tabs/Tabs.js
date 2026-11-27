@@ -10,9 +10,14 @@ import { Heading } from '../Heading';
  */
 export const Tabs = function Tabs({ items = [], label, bordered = true, id: rawId, attributes = {}, headingLevel = 2, }) {
     const ref = useRef(null);
+    const initialised = useRef(false);
     const id = rawId || 'tabs';
     useEffect(() => {
-        if (ref.current) {
+        if (!ref.current || !window) {
+            return;
+        }
+        if (!initialised.current) {
+            initialised.current = true;
             new DSTabs(ref.current).init();
         }
     }, [ref]);

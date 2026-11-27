@@ -36,6 +36,7 @@ export const DatePicker:React.FC<Omit<Types.DatePicker, 'type'>> = function Date
     ...props
 }) {
     const ref = useRef<HTMLDivElement>(null);
+    const initialised = useRef<boolean>(false);
     const { fields, setFields } = useContext(FormContext);
 
     const parseDateString = (date:string):Date => {
@@ -177,12 +178,14 @@ export const DatePicker:React.FC<Omit<Types.DatePicker, 'type'>> = function Date
             return;
         }
 
-        new DSDSDatePicker(ref.current, {
-            minDate,
-            maxDate,
-            disabledDates,
-            dateSelectCallback: handleSelect,
-        }).init();
+        if (!initialised.current) {
+            new DSDSDatePicker(ref.current, {
+                minDate,
+                maxDate,
+                disabledDates,
+                dateSelectCallback: handleSelect,
+            }).init();
+        }
     }, [ref, minDate, maxDate, disabledDates, handleSelect]);
 
     let inputs;

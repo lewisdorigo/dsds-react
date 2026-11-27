@@ -10,8 +10,14 @@ import classNames from '../../lib/classNames';
  */
 export const SiteNavigation = function SiteNavigation({ id = 'site-navigation', className, 'aria-label': ariaLabel = 'Site Navigation', menuItems, mobile = false, ...props }) {
     const ref = useRef(null);
+    const mobileInitialised = useRef(false);
     useEffect(() => {
-        if (ref.current && mobile && typeof window !== 'undefined') {
+        if (!ref.current
+            || !window) {
+            return;
+        }
+        if (mobile && !mobileInitialised.current) {
+            mobileInitialised.current = true;
             new DSSiteNav(ref.current).init();
         }
     }, [mobile, ref]);

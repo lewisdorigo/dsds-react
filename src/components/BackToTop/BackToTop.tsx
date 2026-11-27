@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
+
 import ToTop from '@scottish-government/design-system/dist/scripts/components/back-to-top/back-to-top';
 
 import type * as Types from './BackToTop.type';
@@ -21,17 +22,22 @@ export const BackToTop:React.FC<Types.BackToTop> = function BackToTop({
     ...props
 }) {
     const ref = useRef<HTMLDivElement>(null);
+    const initialised = useRef<boolean>(false);
 
     useEffect(() => {
         if (!ref.current || !window) {
             return;
         }
 
-        new ToTop(
-            ref.current,
-            window,
-            { footerElSelector: footer },
-        ).init();
+        if (!initialised.current) {
+            initialised.current = true;
+
+            new ToTop(
+                ref.current,
+                window,
+                { footerElSelector: footer },
+            ).init();
+        }
     }, [ref, footer]);
 
     return (

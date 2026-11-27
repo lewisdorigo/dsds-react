@@ -23,9 +23,18 @@ export const SiteNavigation:React.FC<Types.SiteNavigation> = function SiteNaviga
     ...props
 }) {
     const ref = useRef(null);
+    const mobileInitialised = useRef<boolean>(false);
 
     useEffect(() => {
-        if (ref.current && mobile && typeof window !== 'undefined') {
+        if (
+            !ref.current
+            || !window
+        ) {
+            return;
+        }
+
+        if (mobile && !mobileInitialised.current) {
+            mobileInitialised.current = true;
             new DSSiteNav(ref.current).init();
         }
     }, [mobile, ref]);

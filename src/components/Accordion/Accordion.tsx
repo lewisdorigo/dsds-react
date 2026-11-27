@@ -74,13 +74,17 @@ export const Accordion:React.FC<Omit<Types.Accordion, 'type'>> = function Accord
     headingLevel = 3,
 }) {
     const ref = useRef<HTMLDivElement>(null);
+    const initialised = useRef<boolean>(false);
 
     useEffect(() => {
         if (!ref.current || !window) {
             return;
         }
 
-        new DSDSAccordion(ref.current).init();
+        if (!initialised.current) {
+            initialised.current = true;
+            new DSDSAccordion(ref.current).init();
+        }
     }, [ref]);
 
     return (

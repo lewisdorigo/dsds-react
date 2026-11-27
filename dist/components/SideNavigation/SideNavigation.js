@@ -27,11 +27,15 @@ export const SideNavigationList = function SideNavigationList({ id = 'side-navig
  */
 export const SideNavigation = function SideNavigation({ items = [], id = 'side-navigation', label = 'Pages in this section', className, attributes: { 'aria-label': ariaLabel = 'Sections', ...attributes } = {}, }) {
     const ref = useRef(null);
+    const initialised = useRef(false);
     useEffect(() => {
         if (!ref.current || !window) {
             return;
         }
-        new SideNav(ref.current).init();
+        if (!initialised.current) {
+            initialised.current = true;
+            new SideNav(ref.current).init();
+        }
     }, [ref]);
     return (React.createElement("nav", { className: classNames('ds_side-navigation', className), "aria-label": ariaLabel, id: id, ...attributes, ref: ref },
         React.createElement("input", { type: "checkbox", className: "fully-hidden js-toggle-side-navigation", id: `show-${id}`, "aria-controls": `${id}-0` }),

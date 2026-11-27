@@ -25,6 +25,7 @@ export const Question:React.FC<Types.Question> = function Question({
     field,
 }) {
     const ref = useRef<HTMLDivElement>(null);
+    const charCountInitialised = useRef<boolean>(false);
 
     const {
         label: rawLabel,
@@ -80,9 +81,12 @@ export const Question:React.FC<Types.Question> = function Question({
     }
 
     useEffect(() => {
-        if (!ref.current || typeof window === 'undefined') { return; }
+        if (!ref.current || !window) {
+            return;
+        }
 
-        if (maxLength) {
+        if (maxLength && !charCountInitialised.current) {
+            charCountInitialised.current = true;
             new CharacterCount(ref.current).init();
         }
     }, [ref, maxLength]);

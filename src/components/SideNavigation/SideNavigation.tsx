@@ -92,13 +92,17 @@ export const SideNavigation:React.FC<
     } = {},
 }) {
     const ref = useRef<HTMLDivElement>(null);
+    const initialised = useRef<boolean>(false);
 
     useEffect(() => {
         if (!ref.current || !window) {
             return;
         }
 
-        new SideNav(ref.current).init();
+        if (!initialised.current) {
+            initialised.current = true;
+            new SideNav(ref.current).init();
+        }
     }, [ref]);
 
     return (

@@ -14,13 +14,17 @@ export const HidePage:React.FC<Types.HidePage> = function HidePage({
     link = 'http://bbc.co.uk/weather',
 }) {
     const ref = useRef<HTMLDivElement>(null);
+    const initialised = useRef<boolean>(false);
 
     useEffect(() => {
-        if (!ref.current || typeof window === 'undefined') {
+        if (!ref.current || !window) {
             return;
         }
 
-        new HideThisPage(ref.current).init();
+        if (!initialised.current) {
+            initialised.current = true;
+            new HideThisPage(ref.current).init();
+        }
         document.body.classList.add('ds_has-hide-page');
     }, [ref]);
 

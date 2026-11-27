@@ -23,10 +23,16 @@ export const Tabs:React.FC<Omit<Types.Tabs, 'type'>> = function Tabs({
     headingLevel = 2,
 }) {
     const ref = useRef<HTMLDivElement>(null);
+    const initialised = useRef<boolean>(false);
     const id = rawId || 'tabs';
 
     useEffect(() => {
-        if (ref.current) {
+        if (!ref.current || !window) {
+            return;
+        }
+
+        if (!initialised.current) {
+            initialised.current = true;
             new DSTabs(ref.current).init();
         }
     }, [ref]);

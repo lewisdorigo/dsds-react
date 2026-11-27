@@ -9,11 +9,15 @@ import classNames from '../../lib/classNames';
  */
 export const BackToTop = function BackToTop({ top = '#page-top', footer = '.ds_site-footer', content = 'Back to top', className, ...props }) {
     const ref = useRef(null);
+    const initialised = useRef(false);
     useEffect(() => {
         if (!ref.current || !window) {
             return;
         }
-        new ToTop(ref.current, window, { footerElSelector: footer }).init();
+        if (!initialised.current) {
+            initialised.current = true;
+            new ToTop(ref.current, window, { footerElSelector: footer }).init();
+        }
     }, [ref, footer]);
     return (React.createElement("div", { className: classNames('ds_back-to-top', className), ...props, ref: ref },
         React.createElement("a", { href: top, className: "ds_back-to-top__button" },

@@ -12,6 +12,7 @@ import * as Types from './DatePicker.type';
  */
 export const DatePicker = function DatePicker({ id, name, className, minDate: rawMinDate, maxDate: rawMaxDate, disabledDates: rawDisabledDates = [], dateSelectCallback, dateFormat = Types.DateFormat.DayMonthYear, multiple = false, attributes = {}, value = '', ...props }) {
     const ref = useRef(null);
+    const initialised = useRef(false);
     const { fields, setFields } = useContext(FormContext);
     const parseDateString = (date) => {
         let d = new Date(date);
@@ -110,12 +111,14 @@ export const DatePicker = function DatePicker({ id, name, className, minDate: ra
         if (!ref.current || !window) {
             return;
         }
-        new DSDSDatePicker(ref.current, {
-            minDate,
-            maxDate,
-            disabledDates,
-            dateSelectCallback: handleSelect,
-        }).init();
+        if (!initialised.current) {
+            new DSDSDatePicker(ref.current, {
+                minDate,
+                maxDate,
+                disabledDates,
+                dateSelectCallback: handleSelect,
+            }).init();
+        }
     }, [ref, minDate, maxDate, disabledDates, handleSelect]);
     let inputs;
     if (multiple) {

@@ -13,6 +13,7 @@ import htmlToReact from '../../lib/htmlToReact';
  */
 export const Question = function Question({ className, children, field, }) {
     const ref = useRef(null);
+    const charCountInitialised = useRef(false);
     const { label: rawLabel, id, type, hintText, content, error, required, attributes: { maxLength = 0, } = {}, } = field;
     let label;
     let labelHidden = false;
@@ -41,10 +42,11 @@ export const Question = function Question({ className, children, field, }) {
         default:
     }
     useEffect(() => {
-        if (!ref.current || typeof window === 'undefined') {
+        if (!ref.current || !window) {
             return;
         }
-        if (maxLength) {
+        if (maxLength && !charCountInitialised.current) {
+            charCountInitialised.current = true;
             new CharacterCount(ref.current).init();
         }
     }, [ref, maxLength]);
