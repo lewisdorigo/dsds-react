@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
-import DSDSTabs from '@scottish-government/design-system/dist/scripts/components/tabs/tabs';
+import DSTabs from '@scottish-government/design-system/dist/scripts/components/tabs/tabs';
 
 import classNames from '../../lib/classNames';
 import htmlToReact from '../../lib/htmlToReact';
@@ -27,7 +27,7 @@ export const Tabs:React.FC<Omit<Types.Tabs, 'type'>> = function Tabs({
 
     useEffect(() => {
         if (ref.current) {
-            new DSDSTabs(ref.current).init();
+            new DSTabs(ref.current).init();
         }
     }, [ref]);
 

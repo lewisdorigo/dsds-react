@@ -81,7 +81,7 @@ export const Accordion:React.FC<Omit<Types.Accordion, 'type'>> = function Accord
         }
 
         new DSDSAccordion(ref.current).init();
-    });
+    }, [ref]);
 
     return (
         <div

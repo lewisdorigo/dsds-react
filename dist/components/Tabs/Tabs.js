@@ -1,6 +1,6 @@
 'use client';
 import React, { useEffect, useRef } from 'react';
-import DSDSTabs from '@scottish-government/design-system/dist/scripts/components/tabs/tabs';
+import DSTabs from '@scottish-government/design-system/dist/scripts/components/tabs/tabs';
 import classNames from '../../lib/classNames';
 import htmlToReact from '../../lib/htmlToReact';
 import { Heading } from '../Heading';
@@ -13,7 +13,7 @@ export const Tabs = function Tabs({ items = [], label, bordered = true, id: rawI
     const id = rawId || 'tabs';
     useEffect(() => {
         if (ref.current) {
-            new DSDSTabs(ref.current).init();
+            new DSTabs(ref.current).init();
         }
     }, [ref]);
     return (React.createElement("div", { className: classNames('ds_tabs'), id: id, ...attributes, ref: ref },

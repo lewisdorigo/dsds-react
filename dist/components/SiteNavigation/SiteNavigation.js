@@ -1,6 +1,6 @@
 'use client';
 import React, { useEffect, useRef } from 'react';
-import MobileMenu from '@scottish-government/design-system/dist/scripts/components/site-navigation/site-navigation';
+import DSSiteNav from '@scottish-government/design-system/dist/scripts/components/site-navigation/site-navigation';
 import { Link } from '../Link';
 import { Icon } from '../Icon';
 import classNames from '../../lib/classNames';
@@ -12,7 +12,7 @@ export const SiteNavigation = function SiteNavigation({ id = 'site-navigation', 
     const ref = useRef(null);
     useEffect(() => {
         if (ref.current && mobile && typeof window !== 'undefined') {
-            new MobileMenu(ref.current).init();
+            new DSSiteNav(ref.current).init();
         }
     }, [mobile, ref]);
     if (!menuItems || menuItems.length < 1) {

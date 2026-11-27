@@ -29,7 +29,7 @@ export const Accordion = function Accordion({ id, allowOpenAll = true, items = [
             return;
         }
         new DSDSAccordion(ref.current).init();
-    });
+    }, [ref]);
     return (React.createElement("div", { className: classNames('ds_accordion', className), id: id, ...attributes, ref: ref },
         allowOpenAll && (React.createElement("button", { type: "button", className: "ds_link ds_accordion__open-all js-open-all" },
             "Open all",
