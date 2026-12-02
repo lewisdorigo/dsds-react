@@ -21,6 +21,8 @@ export const TextInput:React.FC<Types.TextInput> = function TextInput({
     error,
     inputMode: rawInputMode,
     width = Types.Width.Fixed20,
+    suffix,
+    symbol,
     attributes = {},
 }) {
     const { setField } = useContext(FormContext);
@@ -61,27 +63,38 @@ export const TextInput:React.FC<Types.TextInput> = function TextInput({
     };
 
     return (
-        <input
-            {...attributes}
-            type={type}
-            id={id}
-            name={name}
-            defaultValue={value}
-            data-1p-ignore
-            inputMode={inputMode}
-            className={classNames(
-                'ds_input',
-                width ? `ds_input--${width}` : '',
-                error ? 'ds_input--error' : '',
-                className,
+        <div
+            className="ds_input-wrapper"
+            id={`${id}-wrapper`}
+        >
+            { symbol && (
+                <div className="ds_input-wrapper__symbol">{ symbol }</div>
             )}
-            onBlur={handleBlur}
-            onChange={handleChange}
-            aria-describedby={classNames(
-                attributes['aria-describedby'],
-                hintText ? `${id}-hint-text` : '',
-                error ? `${id}-errors` : '',
+            <input
+                {...attributes}
+                type={type}
+                id={id}
+                name={name}
+                defaultValue={value}
+                data-1p-ignore
+                inputMode={inputMode}
+                className={classNames(
+                    'ds_input',
+                    width ? `ds_input--${width}` : '',
+                    error ? 'ds_input--error' : '',
+                    className,
+                )}
+                onBlur={handleBlur}
+                onChange={handleChange}
+                aria-describedby={classNames(
+                    attributes['aria-describedby'],
+                    hintText ? `${id}-hint-text` : '',
+                    error ? `${id}-errors` : '',
+                )}
+            />
+            { suffix && (
+                <div className="ds_input-wrapper__after">{ suffix }</div>
             )}
-        />
+        </div>
     );
 };

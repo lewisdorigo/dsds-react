@@ -33,6 +33,7 @@ export * as Link from './Link';
 export * as List from './List';
 export * as Metadata from './Metadata';
 export * as NotificationBanner from './NotificationBanner';
+export * as NotificationMessage from './NotificationMessage';
 export * as NotificationPanel from './NotificationPanel';
 export * as PageHeader from './PageHeader';
 export * as Pagination from './Pagination';

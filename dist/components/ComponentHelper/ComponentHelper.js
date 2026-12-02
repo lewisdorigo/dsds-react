@@ -27,6 +27,7 @@ import { Image } from '../Image';
 import { InsetText } from '../InsetText';
 import { List } from '../List';
 import { NotificationBanner } from '../NotificationBanner';
+import { NotificationMessage } from '../NotificationMessage';
 import { NotificationPanel } from '../NotificationPanel';
 import { PageHeader } from '../PageHeader';
 import { Pagination } from '../Pagination';
@@ -135,6 +136,9 @@ export const ComponentHelper = function ComponentHelper({ component, customLooku
             return React.createElement(InsetText, { ...field });
         case 'list':
             return React.createElement(List, { ...field });
+        case 'notification':
+        case 'notification-message':
+            return (React.createElement(NotificationMessage, { ...field }));
         case 'notification-banner':
             return React.createElement(NotificationBanner, { ...field });
         case 'notification-panel':

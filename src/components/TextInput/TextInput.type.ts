@@ -51,4 +51,6 @@ export interface TextInput extends FormComponent<
 > {
     inputMode?: Mode,
     width?: Width,
+    symbol?: string,
+    suffix?: string,
 }

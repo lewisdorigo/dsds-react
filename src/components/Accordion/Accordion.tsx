@@ -4,8 +4,6 @@ import React, { useEffect, useRef } from 'react';
 
 import DSDSAccordion from '@scottish-government/design-system/dist/scripts/components/accordion/accordion';
 
-import { Heading } from '../Heading';
-
 import classNames from '../../lib/classNames';
 import htmlToReact from '../../lib/htmlToReact';
 
@@ -20,44 +18,24 @@ export const AccordionItem:React.FC<Types.Item> = function AccordionItem({
     label,
     content,
     attributes,
-    headingLevel = 3,
 }) {
     return (
-        <div
+        <details
             className="ds_accordion-item"
             id={id}
             {...attributes}
         >
-            <input
-                type="checkbox"
-                className="visually-hidden ds_accordion-item__control"
-                id={`${id}-control`}
-                aria-labelledby={`${id}-heading`}
-                aria-controls={`${id}-content`}
-            />
             <div className="ds_accordion-item__header">
-                <Heading
-                    level={headingLevel}
-                    id={`${id}-heading`}
-                    className="ds_accordion-item__title"
-                >
-                    { label }
-                </Heading>
-                <span className="ds_accordion-item__indicator" />
-                <label // eslint-disable-line jsx-a11y/label-has-associated-control
-                    className="ds_accordion-item__label"
-                    htmlFor={`${id}-control`}
-                >
-                    <span className="visually-hidden">Show this section</span>
-                </label>
+                { label }
+                <span className="ds_accordion-item__indicator" aria-hidden="true" />
             </div>
-            <div
+            <summary
                 className="ds_accordion-item__body"
                 aria-labelledby={`${id}-content`}
             >
                 { htmlToReact(content) }
-            </div>
-        </div>
+            </summary>
+        </details>
     );
 };
 
@@ -71,7 +49,6 @@ export const Accordion:React.FC<Omit<Types.Accordion, 'type'>> = function Accord
     items = [],
     className,
     attributes = {},
-    headingLevel = 3,
 }) {
     const ref = useRef<HTMLDivElement>(null);
     const initialised = useRef<boolean>(false);
@@ -112,7 +89,6 @@ export const Accordion:React.FC<Omit<Types.Accordion, 'type'>> = function Accord
                 return (
                     <AccordionItem
                         key={key}
-                        headingLevel={headingLevel}
                         {...item}
                     />
                 );

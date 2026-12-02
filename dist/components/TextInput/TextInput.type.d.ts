@@ -41,5 +41,7 @@ export declare enum Mode {
 export interface TextInput extends FormComponent<string | Type, HTMLInputElement, never, Value> {
     inputMode?: Mode;
     width?: Width;
+    symbol?: string;
+    suffix?: string;
 }
 //# sourceMappingURL=TextInput.type.d.ts.map

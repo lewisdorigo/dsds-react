@@ -7,7 +7,7 @@ import * as Types from './TextInput.type';
  * @param {Types.TextInput} props - Properties for the element
  * @returns {JSX.Element} - The element
  */
-export const TextInput = function TextInput({ type: rawType = Types.Type.Text, id, name, className, hintText, value, error, inputMode: rawInputMode, width = Types.Width.Fixed20, attributes = {}, }) {
+export const TextInput = function TextInput({ type: rawType = Types.Type.Text, id, name, className, hintText, value, error, inputMode: rawInputMode, width = Types.Width.Fixed20, suffix, symbol, attributes = {}, }) {
     const { setField } = useContext(FormContext);
     let inputMode = rawInputMode || attributes.inputMode;
     let type = rawType;
@@ -32,5 +32,8 @@ export const TextInput = function TextInput({ type: rawType = Types.Type.Text, i
             attributes.onChange(event);
         }
     };
-    return (React.createElement("input", { ...attributes, type: type, id: id, name: name, defaultValue: value, "data-1p-ignore": true, inputMode: inputMode, className: classNames('ds_input', width ? `ds_input--${width}` : '', error ? 'ds_input--error' : '', className), onBlur: handleBlur, onChange: handleChange, "aria-describedby": classNames(attributes['aria-describedby'], hintText ? `${id}-hint-text` : '', error ? `${id}-errors` : '') }));
+    return (React.createElement("div", { className: "ds_input-wrapper", id: `${id}-wrapper` },
+        symbol && (React.createElement("div", { className: "ds_input-wrapper__symbol" }, symbol)),
+        React.createElement("input", { ...attributes, type: type, id: id, name: name, defaultValue: value, "data-1p-ignore": true, inputMode: inputMode, className: classNames('ds_input', width ? `ds_input--${width}` : '', error ? 'ds_input--error' : '', className), onBlur: handleBlur, onChange: handleChange, "aria-describedby": classNames(attributes['aria-describedby'], hintText ? `${id}-hint-text` : '', error ? `${id}-errors` : '') }),
+        suffix && (React.createElement("div", { className: "ds_input-wrapper__after" }, suffix))));
 };

@@ -1,6 +1,5 @@
-import React from 'react';
-import { Component } from '../../utils/types';
-export interface ConfirmationMessage extends Component<'confirmation', HTMLDivElement> {
-    label: React.ReactNode;
+import type { NotificationMessage } from '../NotificationMessage/NotificationMessage.type';
+export interface ConfirmationMessage extends Omit<NotificationMessage, 'type'> {
+    type: 'confirmation';
 }
 //# sourceMappingURL=ConfirmationMessage.type.d.ts.map

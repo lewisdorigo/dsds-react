@@ -21,7 +21,7 @@ import { CategoryList, Types as CategoryListTypes } from '../CategoryList';
 import { CheckboxGroup, Types as CheckboxTypes } from '../Checkbox';
 import { ConfirmationMessage, Types as ConfirmationMessageTypes } from '../ConfirmationMessage';
 import { ContactDetails, Types as ContactDetailsTypes } from '../ContactDetails';
-import { Currency, Types as CurrencyTypes } from '../Currency';
+import { Currency } from '../Currency';
 import { DatePicker, Types as DatePickerTypes } from '../DatePicker';
 import { Details, Types as DetailsTypes } from '../Details';
 import { ErrorSummary, Types as ErrorSummaryTypes } from '../ErrorSummary';
@@ -33,6 +33,7 @@ import { Image, Types as ImageTypes } from '../Image';
 import { InsetText, Types as InsetTextTypes } from '../InsetText';
 import { List, Types as ListTypes } from '../List';
 import { NotificationBanner, Types as NotificationBannerTypes } from '../NotificationBanner';
+import { NotificationMessage, Types as NotificationMessageTypes } from '../NotificationMessage';
 import { NotificationPanel, Types as NotificationPanelTypes } from '../NotificationPanel';
 import { PageHeader, Types as PageHeaderTypes } from '../PageHeader';
 import { Pagination, Types as PaginationTypes } from '../Pagination';
@@ -161,8 +162,8 @@ export const ComponentHelper:React.FC<Types.ComponentHelper> = function Componen
 
         case 'currency':
             return (
-                <Question field={field as CurrencyTypes.Currency}>
-                    <Currency {...field as CurrencyTypes.Currency} />
+                <Question field={field as TextInputTypes.TextInput}>
+                    <Currency {...field as TextInputTypes.TextInput} />
                 </Question>
             );
 
@@ -201,6 +202,14 @@ export const ComponentHelper:React.FC<Types.ComponentHelper> = function Componen
 
         case 'list':
             return <List {...field as ListTypes.List} />;
+
+        case 'notification':
+        case 'notification-message':
+            return (
+                <NotificationMessage
+                    {...field as NotificationMessageTypes.NotificationMessage}
+                />
+            );
 
         case 'notification-banner':
             return <NotificationBanner {...field as NotificationBannerTypes.NotificationBanner} />;

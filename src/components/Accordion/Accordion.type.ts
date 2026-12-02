@@ -2,10 +2,14 @@ import type { Component, ComponentItem } from '../../utils/types';
 import type { HeadingLevel } from '../../utils/types/meta';
 
 export interface Item extends ComponentItem<
-    HTMLDivElement
+    HTMLDetailsElement
 > {
     label: React.ReactNode,
     content: React.ReactNode,
+
+    /**
+     * @deprecated
+     */
     headingLevel?: HeadingLevel,
 }
 

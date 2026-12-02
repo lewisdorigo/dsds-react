@@ -1,32 +1,23 @@
 import React from 'react';
 
-import { TextInput } from '../TextInput';
-// import { InputTypes, InputWidth } from '../TextInput/TextInput.type';
-
-import * as Types from './Currency.type';
+import { TextInput, Types } from '../TextInput';
 
 /**
+ * @deprecated Use `<TextInput symbol="" />` instead.
  * @param {Types.Currency} props - Properties for the element
  * @returns {JSX.Element} - The element
  */
-export const Currency:React.FC<Omit<Types.Currency, 'type'>> = function Currency({
-    id,
+export const Currency:React.FC<Omit<Types.TextInput, 'type'>> = function Currency({
     symbol = '£',
     width = Types.Width.Fixed4,
     ...props
 }) {
     return (
-        <div
-            className="ds_currency-wrapper"
-            data-symbol={symbol}
-            id={`${id}-wrapper`}
-        >
-            <TextInput
-                {...props}
-                id={id}
-                type={Types.Type.Number}
-                width={width}
-            />
-        </div>
+        <TextInput
+            symbol={symbol}
+            type={Types.Type.Number}
+            width={width}
+            {...props}
+        />
     );
 };
