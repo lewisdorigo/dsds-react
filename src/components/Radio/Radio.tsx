@@ -70,7 +70,7 @@ export const RadioItem:React.FC<Types.RadioItem> = function Radio({
             </label>
             { hintText && <HintText content={hintText} id={`${id}-hint-text`} />}
             { items && items.length > 0 && (
-                <div className="ds_reveal-content">
+                <div className="ds_question__sub">
                     <ComponentsHelper components={items} />
                 </div>
             )}

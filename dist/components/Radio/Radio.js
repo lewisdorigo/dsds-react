@@ -22,7 +22,7 @@ export const RadioItem = function Radio({ id, label, hintText, value, name, attr
         React.createElement("input", { ...attributes, className: "ds_radio__input", id: id, name: name, type: "radio", value: value, onChange: handleChange, "aria-describedby": classNames(attributes['aria-describedby'], hintText ? `${id}-hint-text` : '') }),
         React.createElement("label", { className: "ds_radio__label", htmlFor: id }, label),
         hintText && React.createElement(HintText, { content: hintText, id: `${id}-hint-text` }),
-        items && items.length > 0 && (React.createElement("div", { className: "ds_reveal-content" },
+        items && items.length > 0 && (React.createElement("div", { className: "ds_question__sub" },
             React.createElement(ComponentsHelper, { components: items })))));
 };
 /**

@@ -9,6 +9,7 @@ import React, {
 
 import { HintText } from '../HintText';
 import { FieldGroup } from '../FieldGroup';
+import { ComponentsHelper } from '../ComponentHelper';
 
 import classNames from '../../lib/classNames';
 import { FormContext } from '../../context/FormContext/FormContext';
@@ -28,6 +29,7 @@ export const CheckboxItem:React.FC<Types.CheckboxItem> = function Checkbox({
     attributes = {},
     size,
     exclusive = false,
+    items,
 }) {
     return (
         <>
@@ -60,6 +62,11 @@ export const CheckboxItem:React.FC<Types.CheckboxItem> = function Checkbox({
                     { label }
                 </label>
                 { hintText && <HintText content={hintText} id={`${id}-hint-text`} />}
+                { items && items.length > 0 && (
+                    <div className="ds_question__sub">
+                        <ComponentsHelper components={items} />
+                    </div>
+                )}
             </div>
         </>
     );

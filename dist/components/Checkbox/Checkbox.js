@@ -2,19 +2,22 @@
 import React, { useRef, useContext, useState, useMemo, } from 'react';
 import { HintText } from '../HintText';
 import { FieldGroup } from '../FieldGroup';
+import { ComponentsHelper } from '../ComponentHelper';
 import classNames from '../../lib/classNames';
 import { FormContext } from '../../context/FormContext/FormContext';
 /**
  * @param {Types.CheckboxItem} props - Properties for the element
  * @returns {JSX.Element} - The element
  */
-export const CheckboxItem = function Checkbox({ id, label, hintText, value, name, attributes = {}, size, exclusive = false, }) {
+export const CheckboxItem = function Checkbox({ id, label, hintText, value, name, attributes = {}, size, exclusive = false, items, }) {
     return (React.createElement(React.Fragment, null,
         exclusive && (React.createElement("p", { className: "ds_checkbox-separator" }, typeof exclusive === 'string' ? exclusive : 'or')),
         React.createElement("div", { className: classNames('ds_checkbox', size ? `ds_checkbox--${size}` : ''), id: `${id}-wrapper` },
             React.createElement("input", { ...attributes, className: "ds_checkbox__input", id: id, name: name, type: "checkbox", value: value, "aria-describedby": hintText ? `${id}-hint-text` : undefined, "data-behaviour": exclusive ? 'exclusive' : undefined }),
             React.createElement("label", { className: "ds_checkbox__label", htmlFor: id }, label),
-            hintText && React.createElement(HintText, { content: hintText, id: `${id}-hint-text` }))));
+            hintText && React.createElement(HintText, { content: hintText, id: `${id}-hint-text` }),
+            items && items.length > 0 && (React.createElement("div", { className: "ds_question__sub" },
+                React.createElement(ComponentsHelper, { components: items }))))));
 };
 /**
  * @param {Types.CheckboxGroup} props - Properties for the element
