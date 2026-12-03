@@ -11,20 +11,18 @@ const addClassToElement = function addClassToElement(item:React.ReactNode, ...cl
     if (
         !item
         || typeof item !== 'object'
-        || !isValidElement(item)
+        || !isValidElement<React.HTMLProps<HTMLElement>>(item)
     ) {
         return item;
     }
 
-    const reactElem = item as React.ReactElement<React.HTMLProps<HTMLElement>>;
-
-    return cloneElement(reactElem, {
+    return cloneElement(item, {
         className: classNames(
             ...classToAdd,
             (
-                reactElem.props
-                && reactElem.props.className
-                    ? reactElem.props.className
+                item.props
+                && item.props.className
+                    ? item.props.className
                     : null
             ),
         ),

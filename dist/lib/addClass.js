@@ -12,11 +12,10 @@ const addClassToElement = function addClassToElement(item, ...classToAdd) {
         || !isValidElement(item)) {
         return item;
     }
-    const reactElem = item;
-    return cloneElement(reactElem, {
-        className: classNames(...classToAdd, (reactElem.props
-            && reactElem.props.className
-            ? reactElem.props.className
+    return cloneElement(item, {
+        className: classNames(...classToAdd, (item.props
+            && item.props.className
+            ? item.props.className
             : null)),
     });
 };

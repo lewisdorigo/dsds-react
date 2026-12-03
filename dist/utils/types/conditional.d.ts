@@ -4,11 +4,21 @@ type LessThan = '<' | 'lt';
 type GreaterThanEqualTo = '>=' | 'gte';
 type LessThanEqualTo = '<=' | 'lte';
 type Contains = 'contains' | 'includes';
-export type ConditionOperator = (Equals | GreaterThan | LessThan | GreaterThanEqualTo | LessThanEqualTo | Contains);
+type Matches = 'matches';
+export type FallbackConditionOperator = (Equals | GreaterThan | LessThan | GreaterThanEqualTo | LessThanEqualTo | Contains | Matches);
+export declare enum ConditionOperator {
+    Equals = "===",
+    GreaterThan = ">",
+    LessThan = "<",
+    GreaterThanEqualTo = ">=",
+    LessThanEqualTo = "<=",
+    Contains = "contains",
+    Matches = "matches"
+}
 export interface Item {
     fieldId: string;
     value: unknown;
-    operator?: ConditionOperator;
+    operator?: ConditionOperator | FallbackConditionOperator;
 }
 export declare enum ConditionType {
     And = "and",

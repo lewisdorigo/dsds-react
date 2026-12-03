@@ -5,35 +5,41 @@ import {
     Condition,
     ConditionType,
     FieldConditions,
+    ConditionOperator,
 } from '../utils/types/conditional';
 
 export const parseCondition = (
     {
         fieldId: conditionalField,
         value: conditionValue,
-        operator: conditionType = '===',
+        operator: conditionType = ConditionOperator.Equals,
     }:ConditionItem,
     formValues:FieldsType,
 ) => {
     const fieldValue = formValues[conditionalField];
 
     switch (conditionType) {
+        case ConditionOperator.GreaterThan:
         case '>':
         case 'gt':
             return (conditionValue as number) > (fieldValue as number);
 
+        case ConditionOperator.LessThan:
         case '<':
         case 'lt':
             return (conditionValue as number) < (fieldValue as number);
 
+        case ConditionOperator.GreaterThanEqualTo:
         case '>=':
         case 'gte':
             return (conditionValue as number) >= (fieldValue as number);
 
+        case ConditionOperator.LessThanEqualTo:
         case '<=':
         case 'lte':
             return (conditionValue as number) <= (fieldValue as number);
 
+        case ConditionOperator.Contains:
         case 'contains':
         case 'includes':
             return (
@@ -41,6 +47,17 @@ export const parseCondition = (
                     ? fieldValue.includes(conditionValue)
                     : String(fieldValue).includes(String(conditionValue))
             );
+
+        case ConditionOperator.Matches:
+        case 'matches': {
+            const regex:RegExp = (
+                conditionValue instanceof RegExp
+                    ? conditionValue
+                    : new RegExp(String(conditionValue))
+            );
+
+            return regex.test(String(fieldValue));
+        }
 
         default:
             return conditionValue === fieldValue;
@@ -52,9 +69,13 @@ export const parseConditional = (
     formValues:FieldsType,
     type = ConditionType.And,
 ) => {
-    let conditionsMet = false;
+    const testConditional = (
+        type === 'and'
+            ? 'every'
+            : 'some'
+    );
 
-    conditions.every((condition) => {
+    return conditions[testConditional]((condition) => {
         let conditionMet = false;
 
         if (typeof (condition as Condition).conditions !== 'undefined') {
@@ -70,20 +91,12 @@ export const parseConditional = (
             );
         }
 
-        if (!conditionMet && type === 'and') {
-            conditionsMet = false;
+        if (!conditionMet) {
             return false;
-        }
-
-        if (conditionMet) {
-            conditionsMet = true;
-            return true;
         }
 
         return true;
     });
-
-    return conditionsMet;
 };
 
 export const parseConditions = (

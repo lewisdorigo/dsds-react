@@ -19,8 +19,7 @@ test.describe('TextInput', () => {
         const input = await component.locator('input');
 
         await expect(
-        await component.evaluate(
-            (e) => e.tagName.toLowerCase()),
+            await component.evaluate((e) => e.tagName.toLowerCase()),
             'wrapper is an `<div>` element',
         ).toEqual('div');
         await expect(component, 'wrapper has base class').toHaveClass(/\bds_input-wrapper\b/);
