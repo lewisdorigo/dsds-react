@@ -23,9 +23,13 @@ export const TextInput:React.FC<Types.TextInput> = function TextInput({
     width = Types.Width.Fixed20,
     suffix,
     symbol,
-    attributes = {},
+    attributes: {
+        onChange,
+        onBlur,
+        ...attributes
+    } = {},
 }) {
-    const { setField } = useContext(FormContext);
+    const { changeHandler } = useContext(FormContext);
     let inputMode = rawInputMode || attributes.inputMode;
 
     let type:React.HTMLInputTypeAttribute = rawType;
@@ -39,26 +43,20 @@ export const TextInput:React.FC<Types.TextInput> = function TextInput({
         inputMode = Types.Mode.Numeric;
     }
 
-    const handleBlur = (event:React.FocusEvent<HTMLInputElement>) => {
+    const handleBlur:React.FocusEventHandler<HTMLInputElement> = (event) => {
         const { target } = event;
         target.value = target.value.trim();
 
-        if (typeof attributes?.onBlur === 'function') {
-            attributes.onBlur(event);
+        if (typeof onBlur === 'function') {
+            onBlur(event);
         }
     };
 
-    const handleChange = (event:React.ChangeEvent<HTMLInputElement>) => {
-        const {
-            target: {
-                value: fieldValue,
-            },
-        } = event;
+    const handleChange:React.ChangeEventHandler<HTMLInputElement> = (event) => {
+        changeHandler<HTMLInputElement>(event);
 
-        setField(name, fieldValue);
-
-        if (typeof attributes?.onChange === 'function') {
-            attributes.onChange(event);
+        if (typeof onChange === 'function') {
+            onChange(event);
         }
     };
 

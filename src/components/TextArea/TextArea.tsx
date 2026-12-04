@@ -19,30 +19,28 @@ export const TextArea:React.FC<Omit<Types.TextArea, 'type'>> = function TextArea
     hintText,
     error,
     size = Types.Size.Normal,
-    attributes = {},
+    attributes: {
+        onChange,
+        onBlur,
+        ...attributes
+    } = {},
 }) {
-    const { setField } = useContext(FormContext);
+    const { changeHandler } = useContext(FormContext);
 
-    const handleBlur = (event:React.FocusEvent<HTMLTextAreaElement>) => {
+    const handleBlur:React.FocusEventHandler<HTMLTextAreaElement> = (event) => {
         const { target } = event;
         target.value = target.value.trim();
 
-        if (typeof attributes?.onBlur === 'function') {
-            attributes.onBlur(event);
+        if (typeof onBlur === 'function') {
+            onBlur(event);
         }
     };
 
-    const handleChange = (event:React.ChangeEvent<HTMLTextAreaElement>) => {
-        const {
-            target: {
-                value: fieldValue,
-            },
-        } = event;
+    const handleChange:React.ChangeEventHandler<HTMLTextAreaElement> = (event) => {
+        changeHandler<HTMLTextAreaElement>(event);
 
-        setField(name, fieldValue);
-
-        if (typeof attributes?.onChange === 'function') {
-            attributes.onChange(event);
+        if (typeof onChange === 'function') {
+            onChange(event);
         }
     };
 

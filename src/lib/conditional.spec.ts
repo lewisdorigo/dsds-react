@@ -14,7 +14,7 @@ const FIELD_VALUES = {
     'test5': ['foo', 'bar', 'baz'],
 }
 
-test.describe('parseConditions()', () => {
+test.describe('parseConditions()', { tag: '@function' }, () => {
     test.describe.configure({ retries: 0 });
 
     test('Empty conditions', async () => {

@@ -10,9 +10,10 @@ import React, {
 import type * as Types from './FormContext.type';
 
 export const FormContext = createContext<Types.FormContext>({
-    setFields: () => ({}),
-    setField: () => ({}),
-    getField: () => ({}),
+    setFields: () => {},
+    setField: () => {},
+    getField: () => {},
+    changeHandler: () => {},
     fields: {},
 } as Types.FormContext);
 
@@ -33,13 +34,30 @@ export const Provider:React.FC<Types.FormProvider> = function Provider({
      * @param {unknown} value - The value of the field to set.
      */
     const setField = useCallback(
-        <Type = unknown>(name:string, value:Type) => (
-            setFields({
-                ...fields,
+        <Type = unknown>(
+            name:string,
+            value:Type,
+        ) => (
+            setFields((curFields) => ({
+                ...curFields,
                 [name]: value,
-            })
+            }))
         ),
         [fields],
+    );
+
+    const changeHandler = useCallback(
+        <Type extends HTMLElement>(
+            event:React.ChangeEvent<Type>,
+        ) => {
+            const {
+                // @ts-expect-error `value` will be `undefined` for non-imput elements
+                target: { value, name },
+            } = event;
+
+            setField(name, value);
+        },
+        [setField],
     );
 
     /**
@@ -56,6 +74,7 @@ export const Provider:React.FC<Types.FormProvider> = function Provider({
         setFields,
         setField,
         getField,
+        changeHandler,
         fields,
     }), [fields, setFields, setField, getField]);
 

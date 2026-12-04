@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/experimental-ct-react';
 
 import { HintText } from './index';
 
-test.describe('HintText', () => {
+test.describe('<HintText>', { tag: '@component' }, () => {
     test.use({ viewport: { width: 500, height: 500 } });
 
     test('Default', async ({ mount }) => {

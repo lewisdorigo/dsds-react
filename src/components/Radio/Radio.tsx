@@ -21,23 +21,20 @@ export const RadioItem:React.FC<Types.RadioItem> = function Radio({
     hintText,
     value,
     name,
-    attributes = {},
+    attributes: {
+        onChange,
+        ...attributes
+    } = {},
     items,
     size,
 }) {
-    const { setField } = useContext(FormContext);
+    const { changeHandler } = useContext(FormContext);
 
-    const handleChange = (event:React.ChangeEvent<HTMLInputElement>) => {
-        const {
-            target: {
-                value: fieldValue,
-            },
-        } = event;
+    const handleChange:React.ChangeEventHandler<HTMLInputElement> = (event) => {
+        changeHandler<HTMLInputElement>(event);
 
-        setField(name, fieldValue);
-
-        if (typeof attributes?.onChange === 'function') {
-            attributes.onChange(event);
+        if (typeof onChange === 'function') {
+            onChange(event);
         }
     };
 

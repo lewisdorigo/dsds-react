@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/experimental-ct-react';
 
 import { TextArea } from './index';
 
-test.describe('TextArea', () => {
+test.describe('<TextArea>', { tag: '@component' }, () => {
     test.use({ viewport: { width: 500, height: 500 } });
 
     test('Default', async ({ mount }) => {

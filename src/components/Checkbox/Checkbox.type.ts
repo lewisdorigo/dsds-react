@@ -19,7 +19,7 @@ export interface CheckboxItem extends Omit<
 
 export interface CheckboxGroup extends FormComponent<
     'checkbox',
-    HTMLInputElement,
+    HTMLDivElement,
     Omit<CheckboxItem, 'name'>,
     Value[]
 > {

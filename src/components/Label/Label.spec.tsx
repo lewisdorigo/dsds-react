@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/experimental-ct-react';
 
 import { Label } from './index';
 
-test.describe('Label', () => {
+test.describe('<Label>', { tag: '@component' }, () => {
     test.use({ viewport: { width: 500, height: 500 } });
 
     test('Default', async ({ mount }) => {

@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 import classNames from './classNames';
 
-test.describe('classNames()', () => {
+test.describe('classNames()', { tag: '@function' }, () => {
     test.describe.configure({ retries: 0 });
 
     test('Empty classes', async () => {

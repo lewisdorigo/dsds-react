@@ -4,7 +4,7 @@ import { test, expect } from '@playwright/experimental-ct-react';
 import { TextInput } from './TextInput';
 import * as Types from './TextInput.type';
 
-test.describe('TextInput', () => {
+test.describe('<TextInput>', { tag: '@component' }, () => {
     test.use({ viewport: { width: 500, height: 500 } });
 
     test('Default Input', async ({ mount }) => {

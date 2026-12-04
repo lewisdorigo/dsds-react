@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/experimental-ct-react';
 
 import { WrapperTag } from './index';
 
-test.describe('WrapperTag', () => {
+test.describe('<WrapperTag>', { tag: '@component' }, () => {
     test.use({ viewport: { width: 500, height: 500 } });
 
     test('Default', async ({ mount }) => {

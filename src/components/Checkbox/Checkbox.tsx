@@ -92,7 +92,7 @@ export const CheckboxGroup:React.FC<Omit<Types.CheckboxGroup, 'type'>> = functio
 
     const { setField } = useContext(FormContext);
 
-    const handleChange = (event:React.ChangeEvent<HTMLInputElement>) => {
+    const handleChange:React.ChangeEventHandler<HTMLInputElement> = (event) => {
         /* If the `ref` isn't currently set, we should exist out early…  */
         if (!ref.current) { return; }
 
@@ -156,6 +156,8 @@ export const CheckboxGroup:React.FC<Omit<Types.CheckboxGroup, 'type'>> = functio
             id={id}
             className={className}
             ref={ref}
+            {...attributes}
+            type="group"
         >
             {items?.map((checkbox, index) => {
                 const key = `${id}-${index}`;
@@ -166,9 +168,8 @@ export const CheckboxGroup:React.FC<Omit<Types.CheckboxGroup, 'type'>> = functio
                         {...checkbox}
                         name={name}
                         attributes={{
-                            ...attributes,
                             ...checkbox.attributes,
-                            onChange: (event:React.ChangeEvent<HTMLInputElement>) => {
+                            onChange: (event) => {
                                 handleChange(event);
 
                                 if (checkbox.attributes?.onChange) {

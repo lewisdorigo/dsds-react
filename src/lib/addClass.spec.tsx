@@ -13,7 +13,7 @@ const regexForClass = function regexForClass(value:string) {
     return new RegExp(`\\b${value}\\b`);
 };
 
-test.describe('addClass()', () => {
+test.describe('addClass()', { tag: '@function' }, () => {
     test.use({ viewport: { width: 500, height: 500 } });
     test.describe.configure({ retries: 0 });
 

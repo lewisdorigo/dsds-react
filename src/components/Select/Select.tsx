@@ -16,25 +16,22 @@ export const Select:React.FC<Omit<Types.Select, 'type'>> = function Select({
     className,
     value,
     error,
-    attributes = {},
+    attributes: {
+        onChange,
+        ...attributes
+    } = {},
     width = Types.Width.Fixed20,
     allowNull = true,
     hintText,
     items = [],
 }) {
-    const { setField } = useContext(FormContext);
+    const { changeHandler } = useContext(FormContext);
 
-    const handleChange = (event:React.ChangeEvent<HTMLSelectElement>) => {
-        const {
-            target: {
-                value: fieldValue,
-            },
-        } = event;
+    const handleChange:React.ChangeEventHandler<HTMLSelectElement> = (event) => {
+        changeHandler<HTMLSelectElement>(event);
 
-        setField(name, fieldValue);
-
-        if (typeof attributes?.onChange === 'function') {
-            attributes.onChange(event);
+        if (typeof onChange === 'function') {
+            onChange(event);
         }
     };
 
